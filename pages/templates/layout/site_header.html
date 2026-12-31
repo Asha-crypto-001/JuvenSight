@@ -1,0 +1,199 @@
+{% load static %}
+
+<header class="site-header" data-site-header>
+  {# Top white utility bar: logo, tagline, search and Donate action #}
+  <div class="site-header__utility" data-header-utility>
+    <div class="site-container site-header__inner">
+      <a class="site-header__brand" href="{% url 'home' %}">
+        <img class="site-header__logo" src="{% static 'images/logo-juvensight-horizontal.svg' %}" width="648" height="195" alt="JuvenSight Initiative home">
+      </a>
+
+      <div class="site-header__tools">
+        <a class="site-header__urgent-link" href="{% url 'get_help' %}">Urgent eye signs</a>
+
+        <div class="site-search-control">
+          <button class="site-search__toggle" type="button" aria-label="Open site search" aria-expanded="false" aria-controls="header-search-form" data-search-inline-toggle>
+            <svg class="site-search__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <circle cx="10.5" cy="10.5" r="6.5"></circle>
+              <path d="m15.5 15.5 5 5"></path>
+            </svg>
+            <svg class="site-search__close-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="m6 6 12 12M18 6 6 18"></path>
+            </svg>
+          </button>
+
+          <form class="site-search site-search--utility" id="header-search-form" action="{% url 'search' %}" method="get" role="search">
+            <label class="visually-hidden" for="header-search-inline">Search the site</label>
+            <input class="site-search__input" id="header-search-inline" type="search" name="q" placeholder="Search JuvenSight" maxlength="100">
+            <button class="site-search__button" type="submit">Search</button>
+          </form>
+        </div>
+
+        <a class="button-action button-action--compact site-header__donate" href="{% url 'get_involved' %}" aria-haspopup="dialog" aria-controls="site-donation-dialog" data-donation-open>
+          <span class="button-icon" aria-hidden="true">
+            <span class="button-ripple"></span>
+            <svg class="site-header__donate-icon" viewBox="0 0 24 24" focusable="false">
+              <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"></path>
+            </svg>
+          </span>
+          <span>Donate</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  {# Donation modal (static info left, 3-step form right) #}
+  <dialog class="site-modal site-donation-dialog" id="site-donation-dialog" closedby="any" data-usd-to-ugx-rate="{{ usd_to_ugx_rate }}" aria-labelledby="site-donation-title" aria-describedby="site-donation-intro-text">
+    <div class="site-modal__content">
+      <div class="site-donation-dialog__header">
+        <div class="site-donation-dialog__heading-group">
+          <p class="site-donation-dialog__eyebrow">Support JuvenSight</p>
+          <h2 class="site-modal__title" id="site-donation-title">Help protect children's sight</h2>
+        </div>
+        <button class="site-modal__close site-modal__close--icon" type="button" aria-label="Close donation dialog" data-donation-close>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="m6 6 12 12M18 6 6 18"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="site-donation-dialog__layout">
+        {# Constant left-hand story panel #}
+        <section class="site-donation-dialog__intro" aria-labelledby="site-donation-intro-title">
+          <h3 class="site-donation-dialog__section-title" id="site-donation-intro-title">Support children's eye health</h3>
+          <p id="site-donation-intro-text">Your support helps JuvenSight promote awareness, early identification, referral and treatment support for children's eye health.</p>
+          <ul class="site-donation-dialog__points">
+            <li>Awareness talks for parents, caretakers and teachers</li>
+            <li>Early eye screening and referral guidance</li>
+            <li>Community and school outreach support</li>
+          </ul>
+          <a class="site-donation-dialog__contact" href="{% url 'contact' %}">Contact the team about giving</a>
+        </section>
+
+        {# Right-hand 3-step donation form wired to Django + Flutterwave #}
+        <form class="site-donation-dialog__options" action="{% url 'donate_start' %}" method="post" data-donation-form aria-label="Donation steps">
+          {% csrf_token %}
+          <input type="hidden" name="amount_usd" value="12.00" data-donation-amount-input>
+
+          <ol class="donation-steps" aria-label="Donation progress">
+            <li class="donation-steps__item is-active" data-donation-indicator="1">1. Gift</li>
+            <li class="donation-steps__item" data-donation-indicator="2">2. Details</li>
+            <li class="donation-steps__item" data-donation-indicator="3">3. Payment</li>
+          </ol>
+
+          {# Step 1: Frequency and USD amount (equivalents of UGX 50k, 100k, 200k, 500k) #}
+          <div class="donation-step" data-donation-step="1">
+            <h3 class="site-donation-dialog__section-title" id="site-donation-frequency-title">Choose a giving frequency</h3>
+            <fieldset class="site-donation-dialog__frequency">
+              <legend class="visually-hidden">Giving frequency</legend>
+              <label class="site-donation-dialog__radio-card">
+                <input type="radio" name="frequency" value="one-time" checked>
+                <span>One-time</span>
+              </label>
+              <label class="site-donation-dialog__radio-card">
+                <input type="radio" name="frequency" value="monthly">
+                <span>Monthly</span>
+              </label>
+            </fieldset>
+
+            <div class="donation-amounts">
+              <p class="donation-amounts__label">Select an amount (USD)</p>
+              <div class="donation-amounts__grid" role="group" aria-label="Suggested gift amounts in US dollars">
+                <button class="donation-amount-chip is-selected" type="button" data-donation-amount="12">$12 <span class="donation-amount-chip__equiv">≈ UGX 52k</span></button>
+                <button class="donation-amount-chip" type="button" data-donation-amount="25">$25 <span class="donation-amount-chip__equiv">≈ UGX 109k</span></button>
+                <button class="donation-amount-chip" type="button" data-donation-amount="50">$50 <span class="donation-amount-chip__equiv">≈ UGX 217k</span></button>
+                <button class="donation-amount-chip" type="button" data-donation-amount="115">$115 <span class="donation-amount-chip__equiv">≈ UGX 500k</span></button>
+                <button class="donation-amount-chip donation-amount-chip--wide" type="button" data-donation-amount="custom">Other amount</button>
+              </div>
+
+              <div class="donation-field donation-custom-amount" data-donation-custom-wrap hidden>
+                <label class="donation-field__label" for="donation-custom-input">Enter amount (USD)</label>
+                <input class="donation-field__input" id="donation-custom-input" type="number" min="1" step="0.01" placeholder="e.g. 30" inputmode="decimal" data-donation-custom-input>
+              </div>
+            </div>
+
+            <div class="donation-summary" aria-live="polite">
+              <p class="donation-summary__label">Selected gift</p>
+              <p class="donation-summary__value" data-donation-summary>$12.00 USD (one-time)</p>
+              <p class="donation-summary__subtext" data-donation-annual hidden></p>
+            </div>
+
+            <button class="button-action donation-step__next" type="button" data-donation-go="2">Next: Your details</button>
+          </div>
+
+          {# Step 2: Donor details #}
+          <div class="donation-step" data-donation-step="2" hidden>
+            <h3 class="site-donation-dialog__section-title">Your details</h3>
+            <p class="donation-step__summary-line" data-donation-step-summary>$12.00 USD (one-time)</p>
+            <div class="donation-field">
+              <label class="donation-field__label" for="donation-donor-name">Full name</label>
+              <input class="donation-field__input" id="donation-donor-name" name="donor_name" type="text" placeholder="Your full name" autocomplete="name" required>
+            </div>
+            <div class="donation-field">
+              <label class="donation-field__label" for="donation-donor-email">Email address</label>
+              <input class="donation-field__input" id="donation-donor-email" name="donor_email" type="email" placeholder="you@example.com" autocomplete="email" required>
+            </div>
+            <div class="donation-step__actions">
+              <button class="button-action button-action--secondary" type="button" data-donation-go="1">Back</button>
+              <button class="button-action" type="button" data-donation-go="3">Next: Payment</button>
+            </div>
+          </div>
+
+          {# Step 3: Payment method selection and final calculated total #}
+          <div class="donation-step" data-donation-step="3" hidden>
+            <h3 class="site-donation-dialog__section-title">Choose payment method</h3>
+            <fieldset class="donation-methods">
+              <legend class="visually-hidden">Payment method</legend>
+              <label class="donation-method-card">
+                <input type="radio" name="payment_method" value="card" checked>
+                <span class="donation-method-card__label">Card (Visa / Mastercard)</span>
+              </label>
+              <label class="donation-method-card">
+                <input type="radio" name="payment_method" value="mobilemoneyuganda">
+                <span class="donation-method-card__label">Mobile Money (MTN / Airtel)</span>
+              </label>
+              <label class="donation-method-card">
+                <input type="radio" name="payment_method" value="googlepay">
+                <span class="donation-method-card__label">Google Pay</span>
+              </label>
+            </fieldset>
+
+            <div class="donation-total-box" aria-live="polite">
+              <p class="donation-total-box__label">Total you will pay</p>
+              <p class="donation-total-box__amount" data-donation-final-total>$12.00 USD</p>
+              <p class="donation-total-box__detail" data-donation-final-detail>One-time gift via Card (Visa / Mastercard)</p>
+            </div>
+
+            <button class="button-action site-donation-dialog__continue" type="submit">Donate now</button>
+            <button class="button-action button-action--secondary donation-step__back" type="button" data-donation-go="2">Back to details</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  {# Deep-green primary navigation bar #}
+  <div class="site-header__navigation">
+    {% include "layout/site_navigation.html" %}
+  </div>
+</header>
+
+{# Search dialog for compact desktop header and mobile screens #}
+<dialog class="site-modal site-search-dialog" id="site-search-dialog" closedby="any" aria-labelledby="site-search-title">
+  <div class="site-modal__content">
+    <div class="site-modal__header">
+      <h2 class="site-modal__title" id="site-search-title">Search JuvenSight</h2>
+      <button class="site-modal__close site-search-dialog__close" type="button" aria-label="Close search" data-search-close>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="m6 6 12 12M18 6 6 18"></path>
+        </svg>
+      </button>
+    </div>
+
+    <form class="site-search" action="{% url 'search' %}" method="get" role="search">
+      <label class="visually-hidden" for="header-search-dialog">Search the site</label>
+      <input class="site-search__input" id="header-search-dialog" type="search" name="q" placeholder="What would you like to know?" maxlength="100">
+      <button class="site-search__button" type="submit">Search</button>
+    </form>
+  </div>
+</dialog>

@@ -1,0 +1,98 @@
+{% extends "pages/base.html" %}
+{% load static %}
+
+{% block title %}News &amp; upcoming events – JuvenSight Initiative{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="site-container page-hero__inner">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol class="breadcrumb__list">
+        <li class="breadcrumb__item"><a href="{% url 'home' %}">Home</a></li>
+        <li class="breadcrumb__item" aria-current="page">News &amp; events</li>
+      </ol>
+    </nav>
+    <p class="page-hero__eyebrow">Updates</p>
+    <h1 class="page-hero__title">News and upcoming events</h1>
+    <p class="page-hero__text">Every upcoming event and news item featured on the homepage also appears here in full. Upcoming events are always shown first.</p>
+  </div>
+</section>
+
+<section class="page-section" id="upcoming-events" aria-labelledby="upcoming-events-title">
+  <div class="site-container">
+    <div class="section-header">
+      <p class="section-header__eyebrow">Priority updates</p>
+      <h2 class="section-title" id="upcoming-events-title">Upcoming events</h2>
+    </div>
+
+    {% if upcoming_events %}
+      <div class="media-card-grid">
+        {% for item in upcoming_events %}
+          <article class="media-card" id="{{ item.slug }}">
+            <div class="media-card__media">
+              {% if item.image_file %}
+                <img class="media-card__image" src="{{ item.image_file.url }}" alt="">
+              {% elif item.image %}
+                <img class="media-card__image" src="{% static item.image %}" alt="">
+              {% else %}
+                <div class="media-card__placeholder" aria-hidden="true">
+                  <span class="media-card__placeholder-label">{{ item.image_label }}</span>
+                </div>
+              {% endif %}
+            </div>
+            <div class="media-card__body">
+              <p class="media-card__meta media-card__meta--event">Upcoming event · {{ item.date }}</p>
+              <h3 class="media-card__title">{{ item.title }}</h3>
+              <p class="media-card__text">{{ item.excerpt }}</p>
+              {% if item.details %}
+                <p class="media-card__text">{{ item.details }}</p>
+              {% endif %}
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="search-message">No upcoming events have been announced yet. When an event is scheduled, it will appear first here and on the homepage.</p>
+    {% endif %}
+  </div>
+</section>
+
+<section class="page-section page-section--tinted" id="latest-news" aria-labelledby="latest-news-title">
+  <div class="site-container">
+    <div class="section-header">
+      <p class="section-header__eyebrow">Latest news</p>
+      <h2 class="section-title" id="latest-news-title">Recent updates</h2>
+    </div>
+
+    {% if news_items %}
+      <div class="media-card-grid">
+        {% for item in news_items %}
+          <article class="media-card" id="{{ item.slug }}">
+            <div class="media-card__media">
+              {% if item.image_file %}
+                <img class="media-card__image" src="{{ item.image_file.url }}" alt="">
+              {% elif item.image %}
+                <img class="media-card__image" src="{% static item.image %}" alt="">
+              {% else %}
+                <div class="media-card__placeholder" aria-hidden="true">
+                  <span class="media-card__placeholder-label">{{ item.image_label }}</span>
+                </div>
+              {% endif %}
+            </div>
+            <div class="media-card__body">
+              <p class="media-card__meta">{{ item.date }}</p>
+              <h3 class="media-card__title">{{ item.title }}</h3>
+              <p class="media-card__text">{{ item.excerpt }}</p>
+              {% if item.details %}
+                <p class="media-card__text">{{ item.details }}</p>
+              {% endif %}
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="search-message">No news updates have been published yet. Confirmed stories will appear here and on the homepage.</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

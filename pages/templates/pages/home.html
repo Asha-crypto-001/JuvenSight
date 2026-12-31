@@ -1,0 +1,121 @@
+{% extends "pages/base.html" %}
+{% load static %}
+
+{% block title %}JuvenSight Initiative – Protecting children's sight{% endblock %}
+
+{% block content %}
+{# 1. Full-bleed WHO-style Hero Banner (centered text over full-width background photo) #}
+<section class="home-hero" aria-labelledby="home-hero-title">
+  <img class="home-hero__background-image" src="{% static 'images/hero-background.jpg' %}" width="500" height="422" alt="">
+
+  <div class="site-container home-hero__layout">
+    <div class="home-hero__content">
+      <p class="home-hero__eyebrow">Children's eye health</p>
+      <h1 class="home-hero__title" id="home-hero-title">Protecting children's sight</h1>
+      <p class="home-hero__text">JuvenSight Initiative works to improve children's eye health and visual wellbeing through awareness, early detection, treatment and rehabilitation.</p>
+      <div class="home-hero__actions">
+        <a class="button-action" href="{% url 'get_help' %}">Get help for a child</a>
+        <a class="button-action button-action--inverse" href="{% url 'get_involved' %}">Get involved</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{# 2. Urgent eye signs alert strip #}
+<section class="home-alert" aria-label="Urgent eye health guidance">
+  <div class="site-container home-alert__layout">
+    <div class="home-alert__message">
+      <span class="home-alert__badge">Urgent guidance</span>
+      <p class="home-alert__text">Eye injury, sudden vision loss, eye pain with fever, or a white spot in the pupil? See a health worker the same day.</p>
+    </div>
+    <a class="home-alert__link" href="{% url 'get_help' %}#urgent-signs">View urgent signs</a>
+  </div>
+</section>
+
+{# 3. Main user journeys (for families and for supporters/schools) #}
+<section class="home-pathways" aria-labelledby="home-pathways-title">
+  <div class="site-container">
+    <div class="section-header">
+      <p class="section-header__eyebrow">Start here</p>
+      <h2 class="section-title" id="home-pathways-title">How can we help?</h2>
+    </div>
+
+    <div class="home-pathways__grid">
+      <article class="home-pathway home-pathway--help">
+        <p class="home-pathway__tag">For parents, caretakers &amp; teachers</p>
+        <h3 class="home-pathway__title">I'm concerned about a child's sight</h3>
+        <p class="home-pathway__text">Learn which warning signs to look out for, when to act immediately, and what steps to take next.</p>
+        <a class="text-arrow-link home-pathway__link" href="{% url 'get_help' %}">Find out how to get help</a>
+      </article>
+
+      <article class="home-pathway home-pathway--support">
+        <p class="home-pathway__tag">For volunteers, schools &amp; partners</p>
+        <h3 class="home-pathway__title">I want to support children's eye health</h3>
+        <p class="home-pathway__text">Explore ways to connect with JuvenSight to volunteer, invite a screening or partner with our team.</p>
+        <a class="text-arrow-link home-pathway__link" href="{% url 'get_involved' %}">See how to get involved</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+{# 4. Upcoming events first, followed by most current news (always synced with /news/) #}
+<section class="home-news" aria-labelledby="home-news-title">
+  <div class="site-container">
+    <div class="section-header section-header--split">
+      <div class="section-header__group">
+        <p class="section-header__eyebrow">{% if has_upcoming_events %}Events &amp; news{% else %}News &amp; events{% endif %}</p>
+        <h2 class="section-title" id="home-news-title">{% if has_upcoming_events %}Upcoming events and updates{% else %}Latest updates from JuvenSight{% endif %}</h2>
+      </div>
+      <a class="text-arrow-link section-header__link" href="{% url 'news' %}">All news &amp; events</a>
+    </div>
+
+    {% if featured_updates %}
+      <div class="media-card-grid">
+        {% for item in featured_updates %}
+          <article class="media-card">
+            <div class="media-card__media">
+              {% if item.image_file %}
+                <img class="media-card__image" src="{{ item.image_file.url }}" alt="">
+              {% elif item.image %}
+                <img class="media-card__image" src="{% static item.image %}" alt="">
+              {% else %}
+                <div class="media-card__placeholder" aria-hidden="true">
+                  <span class="media-card__placeholder-label">{{ item.image_label }}</span>
+                </div>
+              {% endif %}
+            </div>
+            <div class="media-card__body">
+              <p class="media-card__meta{% if item.item_type == 'event' %} media-card__meta--event{% endif %}">
+                {% if item.item_type == 'event' %}Upcoming event · {% endif %}{{ item.date }}
+              </p>
+              <h3 class="media-card__title">
+                <a class="media-card__link" href="{% url 'news' %}#{{ item.slug }}">{{ item.title }}</a>
+              </h3>
+              <p class="media-card__text">{{ item.excerpt }}</p>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="search-message">No upcoming events or news updates have been published yet. Confirmed announcements will appear here first.</p>
+    {% endif %}
+  </div>
+</section>
+
+{# 5. Mission and Vision institutional band (full verbatim text matching About page) #}
+<section class="home-purpose" aria-label="Our mission and vision">
+  <div class="site-container home-purpose__grid">
+    <article class="home-purpose__item">
+      <p class="home-purpose__eyebrow">Our mission</p>
+      <h2 class="home-purpose__title">Early action for every child</h2>
+      <p class="home-purpose__text">To promote pediatric eye health through community awareness, early identification of childhood eye conditions, accessible eye screening, timely referral, treatment support, advocacy and strategic partnerships aimed at preventing avoidable childhood blindness and visual impairment.</p>
+    </article>
+
+    <article class="home-purpose__item">
+      <p class="home-purpose__eyebrow">Our vision</p>
+      <h2 class="home-purpose__title">Free from avoidable blindness</h2>
+      <p class="home-purpose__text">A society where every child enjoys optimal eye health, has access to quality eye care services and is free from avoidable visual impairment and blindness.</p>
+    </article>
+  </div>
+</section>
+{% endblock %}

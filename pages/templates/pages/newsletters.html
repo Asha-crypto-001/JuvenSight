@@ -1,0 +1,25 @@
+{% extends "pages/base.html" %}
+
+{% block title %}Newsletters – JuvenSight Initiative{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="site-container page-hero__inner">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol class="breadcrumb__list">
+        <li class="breadcrumb__item"><a href="{% url 'home' %}">Home</a></li>
+        <li class="breadcrumb__item" aria-current="page">Newsletters</li>
+      </ol>
+    </nav>
+    <p class="page-hero__eyebrow">Email updates</p>
+    <h1 class="page-hero__title">Newsletters</h1>
+  </div>
+</section>
+
+<section class="page-section">
+  <div class="site-container page-section__content vertical-stack">
+    <p>Email newsletter sign-up is not available yet. We’ll update this page when a subscription service is ready.</p>
+    <p>In the meantime, learn <a href="{% url 'get_involved' %}">how to get involved</a> with JuvenSight.</p>
+  </div>
+</section>
+{% endblock %}

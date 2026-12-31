@@ -1,0 +1,73 @@
+{% extends "pages/base.html" %}
+
+{% block title %}Get help – JuvenSight Initiative{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="site-container page-hero__inner">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol class="breadcrumb__list">
+        <li class="breadcrumb__item"><a href="{% url 'home' %}">Home</a></li>
+        <li class="breadcrumb__item" aria-current="page">Get help</li>
+      </ol>
+    </nav>
+    <p class="page-hero__eyebrow">Guidance for families &amp; teachers</p>
+    <h1 class="page-hero__title">Get help</h1>
+    <p class="page-hero__text">If something is wrong with a child's eyes, the most important thing is not to wait. Most childhood eye problems can be treated, and treatment works best when it starts early.</p>
+  </div>
+</section>
+
+{# Urgent signs kept clearly apart from routine ones #}
+<section class="page-section" id="urgent-signs" aria-labelledby="urgent-signs-title">
+  <div class="site-container">
+    <div class="urgent-help vertical-stack">
+      <p class="urgent-help__eyebrow">Act straight away</p>
+      <h2 class="urgent-help__title section-title" id="urgent-signs-title">See a health worker the same day</h2>
+      <p>Take the child to the nearest eye clinic or hospital straight away if you see any of these:</p>
+      <ul class="signs-list">
+        <li>An injury to the eye or the area around it</li>
+        <li>Sudden loss of vision, or vision that suddenly becomes much worse</li>
+        <li>A white spot or glow in the black centre of the eye (the pupil), for example in a photograph</li>
+        <li>An eye that suddenly starts to turn inwards or outwards</li>
+        <li>Severe pain in the eye, or severe light sensitivity</li>
+        <li>Swelling around the eye with fever</li>
+      </ul>
+      <p class="urgent-help__note">Do not put anything in the eye before a health worker has examined it, unless they tell you to. If you are not sure whether something is urgent, go anyway — it is better to be checked.</p>
+    </div>
+  </div>
+</section>
+
+<section class="page-section page-section--tinted" aria-labelledby="routine-signs-title">
+  <div class="site-container page-section__content vertical-stack">
+    <h2 class="section-title" id="routine-signs-title">Signs to get checked</h2>
+    <p>These signs are not emergencies, but a child showing them should have their eyes checked:</p>
+    <ul class="signs-list">
+      <li>Sitting very close to the television, or holding books and objects close to the face</li>
+      <li>Squinting or frowning to see, tilting the head, or covering one eye</li>
+      <li>An eye that turns inwards or outwards, or drifts (if this appears suddenly, treat it as urgent)</li>
+      <li>Rubbing the eyes often, or blinking more than usual</li>
+      <li>Complaining of headaches or tired eyes, especially after reading or writing</li>
+      <li>Moving closer to see the board at school, or losing their place while reading</li>
+    </ul>
+  </div>
+</section>
+
+<section class="page-section" aria-labelledby="next-steps-title">
+  <div class="site-container page-section__content vertical-stack">
+    <h2 class="section-title" id="next-steps-title">What to do next</h2>
+    <ul class="signs-list">
+      <li>Watch for the signs listed above</li>
+      <li>Take the child to an eye screening when one is offered at school or in your community</li>
+      <li>Go to an eye clinic directly if you are worried</li>
+    </ul>
+    <a class="button-action" href="{% url 'contact' %}">Contact the team</a>
+  </div>
+</section>
+
+<section class="page-section page-section--tinted" aria-labelledby="screening-info-title">
+  <div class="site-container page-section__content vertical-stack">
+    <h2 class="section-title" id="screening-info-title">What happens at a screening</h2>
+    <p>A trained screener checks how each eye sees, using simple charts and a light. It takes a few minutes and does not hurt. If a problem is found, the screener refers the child to an eye clinic and explains the next steps to the parent or caretaker.</p>
+  </div>
+</section>
+{% endblock %}

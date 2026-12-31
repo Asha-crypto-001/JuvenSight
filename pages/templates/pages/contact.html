@@ -1,0 +1,38 @@
+{% extends "pages/base.html" %}
+
+{% block title %}Contact – JuvenSight Initiative{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="site-container page-hero__inner">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol class="breadcrumb__list">
+        <li class="breadcrumb__item"><a href="{% url 'home' %}">Home</a></li>
+        <li class="breadcrumb__item" aria-current="page">Contact</li>
+      </ol>
+    </nav>
+    <p class="page-hero__eyebrow">Reach our team</p>
+    <h1 class="page-hero__title">Contact</h1>
+    <p class="page-hero__text">If a child's eyes need attention now, go straight to <a href="{% url 'get_help' %}">Get help</a>.</p>
+  </div>
+</section>
+
+<section class="page-section" aria-label="Contact details">
+  <div class="site-container">
+    <div class="contact-card-grid">
+      <article class="contact-card">
+        <p class="contact-card__label">Phone</p>
+        <p class="contact-card__value"><a href="tel:+256744024529">0744024529</a></p>
+      </article>
+      <article class="contact-card">
+        <p class="contact-card__label">Email</p>
+        <p class="contact-card__value"><a href="mailto:iskilllink0@gmail.com">iskilllink0@gmail.com</a></p>
+      </article>
+      <article class="contact-card">
+        <p class="contact-card__label">Office</p>
+        <p class="contact-card__value">Mbarara-Ruharo</p>
+      </article>
+    </div>
+  </div>
+</section>
+{% endblock %}

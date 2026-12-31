@@ -1,0 +1,47 @@
+{% extends "pages/base.html" %}
+
+{% block title %}Get involved – JuvenSight Initiative{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="site-container page-hero__inner">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol class="breadcrumb__list">
+        <li class="breadcrumb__item"><a href="{% url 'home' %}">Home</a></li>
+        <li class="breadcrumb__item" aria-current="page">Get involved</li>
+      </ol>
+    </nav>
+    <p class="page-hero__eyebrow">Join the initiative</p>
+    <h1 class="page-hero__title">Get involved</h1>
+    <p class="page-hero__text">Partners, donors and volunteers who understand the work of JuvenSight Initiative help protect children's sight.</p>
+  </div>
+</section>
+
+<section class="page-section" aria-labelledby="ways-to-help-title">
+  <div class="site-container vertical-stack">
+    <h2 class="section-title" id="ways-to-help-title">Ways to help</h2>
+    <div class="involvement-grid">
+      <article class="involvement-card">
+        <h3 class="involvement-card__title">Volunteer at screenings</h3>
+        <p class="involvement-card__text">Help organise and support screening days in schools and communities.</p>
+      </article>
+      <article class="involvement-card">
+        <h3 class="involvement-card__title">Invite a screening</h3>
+        <p class="involvement-card__text">Schools and communities can ask the team to visit.</p>
+      </article>
+      <article class="involvement-card">
+        <h3 class="involvement-card__title">Partner with us</h3>
+        <p class="involvement-card__text">Health workers, schools, organisations and companies can work with JuvenSight.</p>
+      </article>
+      <article class="involvement-card">
+        <h3 class="involvement-card__title">Spread the word</h3>
+        <p class="involvement-card__text">Share eye health information with parents, caretakers and teachers.</p>
+      </article>
+    </div>
+
+    <div class="page-section__content vertical-stack">
+      <a class="button-action" href="{% url 'contact' %}">Contact the team</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

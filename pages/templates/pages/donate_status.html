@@ -1,0 +1,58 @@
+{% extends "pages/base.html" %}
+
+{% block title %}{{ status_heading }} – JuvenSight Initiative{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="site-container page-hero__inner">
+    <p class="page-hero__eyebrow">Donation status</p>
+    <h1 class="page-hero__title">{{ status_heading }}</h1>
+    <p class="page-hero__text">{{ status_message }}</p>
+  </div>
+</section>
+
+<section class="page-section">
+  <div class="site-container page-section__content vertical-stack">
+    {% if donation %}
+      <dl class="condition-list donation-receipt">
+        <div class="condition-list__item">
+          <dt>Reference</dt>
+          <dd>{{ donation.reference }}</dd>
+        </div>
+        <div class="condition-list__item">
+          <dt>Amount</dt>
+          <dd>
+            {% if donation.currency == "UGX" %}
+              {{ donation.currency }} {{ donation.amount|floatformat:0 }}
+            {% else %}
+              {{ donation.currency }} {{ donation.amount|floatformat:2 }}
+            {% endif %}
+            ({{ donation.get_frequency_display }})
+          </dd>
+        </div>
+        <div class="condition-list__item">
+          <dt>Payment method</dt>
+          <dd>{{ donation.get_payment_method_display }}</dd>
+        </div>
+        <div class="condition-list__item">
+          <dt>Status</dt>
+          <dd>{{ donation.get_status_display }}</dd>
+        </div>
+      </dl>
+    {% endif %}
+
+    {% if form_errors %}
+      <ul class="signs-list">
+        {% for field, errors in form_errors.items %}
+          <li><strong>{{ field|title }}:</strong> {{ errors|join:", " }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+
+    <div class="home-hero__actions">
+      <a class="button-action" href="{% url 'home' %}">Return home</a>
+      <a class="button-action button-action--secondary" href="{% url 'contact' %}">Contact the team</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,23 @@
+{# Shared pre-footer invitation shown right above the dark green footer on every page. #}
+<section class="site-prefooter" aria-labelledby="site-prefooter-title">
+  <div class="site-container site-prefooter__content">
+    {# Primary call to action: explain the contribution options and offer visitor next steps. #}
+    <div class="site-prefooter__invitation">
+      <p class="site-prefooter__eyebrow">Get involved</p>
+      <h2 class="site-prefooter__title" id="site-prefooter-title">Help protect children's sight</h2>
+      <p class="site-prefooter__text">Connect with JuvenSight as a volunteer, school, health worker or partner to support children's eye health.</p>
+      <div class="site-prefooter__actions">
+        <a class="button-action" href="{% url 'get_involved' %}">Get involved</a>
+        <a class="button-action button-action--secondary" href="{% url 'contact' %}">Contact the team</a>
+      </div>
+    </div>
+
+    {# Secondary information: tell visitors where to learn about future email updates. #}
+    <aside class="site-prefooter__newsletter" aria-labelledby="site-prefooter-newsletter-title">
+      <p class="site-prefooter__newsletter-eyebrow">Updates</p>
+      <h3 class="site-prefooter__newsletter-title" id="site-prefooter-newsletter-title">News from JuvenSight</h3>
+      <p class="site-prefooter__newsletter-text">Find out about email updates and when newsletter sign-up becomes available.</p>
+      <a class="text-arrow-link" href="{% url 'newsletters' %}">Newsletters</a>
+    </aside>
+  </div>
+</section>

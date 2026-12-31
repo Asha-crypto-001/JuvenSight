@@ -1,0 +1,98 @@
+{# Shared footer shown on every page: summary, links, contact details, social icons, and copyright. #}
+<footer class="site-footer">
+  <div class="site-container site-footer__inner">
+    <div class="site-footer__about vertical-stack">
+      <p class="site-footer__name">JuvenSight Initiative</p>
+      <p class="site-footer__description">JuvenSight Initiative is a non-governmental charity organisation aimed at improving the eye health and visual wellbeing of children.</p>
+    </div>
+
+    <nav class="site-footer__pages" aria-label="Pages">
+      <h2 class="site-footer__heading">Pages</h2>
+      <ul class="site-footer__link-list">
+        <li><a href="{% url 'home' %}">Home</a></li>
+        <li><a href="{% url 'about' %}">About</a></li>
+        <li><a href="{% url 'eye_health' %}">Eye health</a></li>
+        <li><a href="{% url 'get_help' %}">Get help</a></li>
+        <li><a href="{% url 'our_work' %}">Our work</a></li>
+        <li><a href="{% url 'news' %}">News</a></li>
+        <li><a href="{% url 'newsletters' %}">Newsletters</a></li>
+        <li><a href="{% url 'get_involved' %}">Get involved</a></li>
+        <li><a href="{% url 'contact' %}">Contact</a></li>
+        <li><a href="{% url 'privacy' %}">Privacy</a></li>
+      </ul>
+    </nav>
+
+    <div class="site-footer__contact">
+      <h2 class="site-footer__heading">Contact</h2>
+      <address class="site-footer__address vertical-stack">
+        <p>Phone: <a href="tel:+256744024529">0744024529</a></p>
+        <p>Email: <a href="mailto:iskilllink0@gmail.com">iskilllink0@gmail.com</a></p>
+        <p>Office: Mbarara-Ruharo</p>
+      </address>
+    </div>
+
+    {# Decorative social icons (not clickable links until official profile URLs are confirmed). #}
+    <div class="site-footer__social">
+      <h2 class="site-footer__heading">Follow JuvenSight</h2>
+      <ul class="site-footer__social-list">
+        <li>
+          <span class="site-footer__social-icon" role="img" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5h1.7V4a22 22 0 0 0-2.5-.1c-2.5 0-4.2 1.5-4.2 4.3V10H7.3v3h2.8v8h3.4Z"></path>
+            </svg>
+          </span>
+        </li>
+        <li>
+          <span class="site-footer__social-icon" role="img" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <rect x="3.5" y="3.5" width="17" height="17" rx="5"></rect>
+              <circle cx="12" cy="12" r="4"></circle>
+              <circle class="site-footer__social-dot" cx="17.5" cy="6.5" r="1"></circle>
+            </svg>
+          </span>
+        </li>
+        <li>
+          <span class="site-footer__social-icon" role="img" aria-label="X">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M18.901 1.153h3.68L14.54 10.56 24 23.425h-7.42l-5.81-7.6-6.65 7.6H.44l8.59-9.82L0 1.153h7.61l5.25 6.94Zm-1.29 20.03h2.04L6.55 3.28H4.36Z"></path>
+            </svg>
+          </span>
+        </li>
+        <li>
+          <span class="site-footer__social-icon" role="img" aria-label="YouTube">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M23 7a3 3 0 0 0-2.1-2.1C19 4.4 12 4.4 12 4.4s-7 0-8.9.5A3 3 0 0 0 1 7C.5 9 .5 12 .5 12s0 3 .5 5a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5A3 3 0 0 0 23 17c.5-2 .5-5 .5-5s0-3-.5-5Z"></path>
+              <path class="site-footer__social-play" d="m10 15.5 6-3.5-6-3.5Z"></path>
+            </svg>
+          </span>
+        </li>
+        <li>
+          <span class="site-footer__social-icon" role="img" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.42v1.56h.05a3.75 3.75 0 0 1 3.37-1.85c3.6 0 4.26 2.37 4.26 5.45ZM5.34 7.43a2.06 2.06 0 1 1 .02-4.12 2.06 2.06 0 0 1-.02 4.12ZM7.12 20.45H3.56V9h3.56ZM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0Z"></path>
+            </svg>
+          </span>
+        </li>
+        <li>
+          <span class="site-footer__social-icon" role="img" aria-label="TikTok">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.1V2h-3.45v13.67a2.89 2.89 0 1 1-2.89-2.89c.3 0 .6.05.9.14V9.4a6.3 6.3 0 0 0-.9-.06 6.35 6.35 0 1 0 6.35 6.35V9.25a8.15 8.15 0 0 0 4.77 1.53V7.32a4.85 4.85 0 0 1-1.01-.63Z"></path>
+            </svg>
+          </span>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="site-container site-footer__legal">
+    <p>&copy; {% now "Y" %} JuvenSight Initiative</p>
+  </div>
+</footer>
+
+{# Floating WhatsApp button anchored in the bottom-right corner across all pages. #}
+<a class="site-whatsapp-float" href="https://wa.me/256744024529" target="_blank" rel="noopener noreferrer" aria-label="Chat with JuvenSight on WhatsApp">
+  <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+    <path d="M16.01 3.2c-7.06 0-12.8 5.73-12.8 12.79 0 2.26.59 4.46 1.71 6.4L3.11 29.8l7.6-1.99a12.8 12.8 0 0 0 6.01 1.53h.01c7.05 0 12.8-5.74 12.8-12.8 0-3.42-1.33-6.63-3.75-9.05a12.7 12.7 0 0 0-9.06-3.75Zm0 23.97H16c-1.87 0-3.71-.5-5.32-1.45l-.38-.22-4.51 1.18 1.2-4.4-.25-.4a10.59 10.59 0 0 1-1.63-5.67c0-5.88 4.79-10.67 10.68-10.67 2.85 0 5.53 1.11 7.55 3.13a10.6 10.6 0 0 1 3.12 7.55c0 5.89-4.79 10.68-10.67 10.68Z"></path>
+    <path d="M21.88 18.48c-.32-.16-1.91-.94-2.2-1.05-.3-.11-.51-.16-.72.16-.21.32-.82 1.05-1 1.27-.18.21-.37.24-.69.08-.32-.16-1.36-.5-2.6-1.61-.96-.86-1.61-1.92-1.8-2.24-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.54.11-.21.05-.4-.03-.56-.08-.16-.72-1.73-.99-2.37-.26-.62-.52-.53-.72-.54h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.08-1.11 2.63 0 1.55 1.14 3.05 1.3 3.27.16.21 2.24 3.42 5.43 4.79.76.33 1.35.52 1.81.67.76.24 1.45.21 1.99.13.61-.09 1.91-.78 2.18-1.53.27-.75.27-1.4.19-1.53-.08-.14-.29-.22-.61-.38Z"></path>
+  </svg>
+</a>

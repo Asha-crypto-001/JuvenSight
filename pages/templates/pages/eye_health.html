@@ -1,0 +1,147 @@
+{% extends "pages/base.html" %}
+{% load static %}
+
+{% block title %}Eye health – JuvenSight Initiative{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="site-container page-hero__inner">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol class="breadcrumb__list">
+        <li class="breadcrumb__item"><a href="{% url 'home' %}">Home</a></li>
+        <li class="breadcrumb__item" aria-current="page">Eye health</li>
+      </ol>
+    </nav>
+    <p class="page-hero__eyebrow">Health guide</p>
+    <h1 class="page-hero__title">Children's eye health</h1>
+    <p class="page-hero__text">Children rarely say they cannot see. They assume everyone sees the way they do. Parents, caretakers and teachers are often the first to notice that something is wrong.</p>
+  </div>
+</section>
+
+{# WHO-style fact-sheet layout: sticky table of contents beside readable sections #}
+<div class="fact-sheet">
+  <div class="site-container fact-sheet__layout">
+    <aside class="fact-sheet__sidebar" aria-label="On this page">
+      <nav class="toc-card" aria-labelledby="eye-health-toc-title">
+        <h2 class="toc-card__title" id="eye-health-toc-title">On this page</h2>
+        <ul class="toc-card__list">
+          <li><a class="toc-card__link" href="#eye-parts">Common parts of the eye</a></li>
+          <li><a class="toc-card__link" href="#signs">Signs of an eye problem</a></li>
+          <li><a class="toc-card__link" href="#conditions">Common eye conditions</a></li>
+          <li><a class="toc-card__link" href="#protection">Protecting children's eyes</a></li>
+          <li><a class="toc-card__link" href="#checking">Checking a child's eyes</a></li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-callout">
+        <h2 class="sidebar-callout__title">Worried about a child?</h2>
+        <p class="sidebar-callout__text">See urgent warning signs that need same-day attention from a health worker.</p>
+        <a class="button-action button-action--compact" href="{% url 'get_help' %}">Get help</a>
+      </div>
+    </aside>
+
+    <div class="fact-sheet__body">
+      <section class="fact-section" id="eye-parts" aria-labelledby="eye-parts-title">
+        <h2 class="section-title" id="eye-parts-title">Common parts of the eye</h2>
+        <p class="fact-section__intro">These short descriptions introduce some parts of the eye. They are general information, not a medical assessment.</p>
+
+        <dl class="condition-list anatomy-grid">
+          <div class="anatomy-grid__item">
+            <dt>Cornea</dt>
+            <dd>The clear front surface of the eye. It helps bend light as it enters.</dd>
+          </div>
+          <div class="anatomy-grid__item">
+            <dt>Iris</dt>
+            <dd>The coloured part around the pupil. Its muscles change the pupil's size.</dd>
+          </div>
+          <div class="anatomy-grid__item">
+            <dt>Pupil</dt>
+            <dd>The opening at the centre of the iris through which light enters the eye.</dd>
+          </div>
+          <div class="anatomy-grid__item">
+            <dt>Lens</dt>
+            <dd>A clear structure behind the iris that helps focus light toward the back of the eye.</dd>
+          </div>
+          <div class="anatomy-grid__item">
+            <dt>Vitreous</dt>
+            <dd>The clear, gel-like material filling much of the space inside the eye.</dd>
+          </div>
+          <div class="anatomy-grid__item">
+            <dt>Retina</dt>
+            <dd>The light-sensitive tissue lining the back inside surface of the eye.</dd>
+          </div>
+          <div class="anatomy-grid__item">
+            <dt>Sclera</dt>
+            <dd>The tough outer coat that helps protect the eye and maintain its shape.</dd>
+          </div>
+          <div class="anatomy-grid__item">
+            <dt>Optic nerve</dt>
+            <dd>The nerve that carries visual signals from the retina toward the brain.</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="fact-section fact-section--tinted" id="signs" aria-labelledby="signs-title">
+        <h2 class="section-title" id="signs-title">Signs a child may have an eye problem</h2>
+        <ul class="signs-list">
+          <li>Sitting very close to the television, or holding books and objects close to the face</li>
+          <li>Squinting or frowning to see, tilting the head, or covering one eye</li>
+          <li>An eye that turns inwards or outwards, or drifts</li>
+          <li>Rubbing the eyes often, or blinking more than usual</li>
+          <li>Complaining of headaches or tired eyes, especially after reading or writing</li>
+          <li>Moving closer to see the board at school, or losing their place while reading</li>
+        </ul>
+        <a class="button-action" href="{% url 'get_help' %}">Find out what to do next</a>
+      </section>
+
+      {# Clickable WHO-style condition cards with image slots (no top linings) #}
+      <section class="fact-section" id="conditions" aria-labelledby="conditions-title">
+        <h2 class="section-title" id="conditions-title">Common eye conditions and eye care</h2>
+        <p class="fact-section__intro">Select any topic below to read full details, signs to look out for, and space for supporting images and illustrations.</p>
+
+        <div class="media-card-grid media-card-grid--conditions">
+          {% for condition in conditions %}
+            <article class="media-card">
+              <div class="media-card__media">
+                {% if condition.card_image %}
+                  <img class="media-card__image" src="{% static condition.card_image %}" alt="">
+                {% else %}
+                  <div class="media-card__placeholder" aria-hidden="true">
+                    <span class="media-card__placeholder-label">{{ condition.card_image_label }}</span>
+                  </div>
+                {% endif %}
+              </div>
+              <div class="media-card__body">
+                <p class="media-card__meta">{{ condition.category }}</p>
+                <h3 class="media-card__title">
+                  <a class="media-card__link" href="{% url 'eye_health_condition' condition.slug %}">{{ condition.title }}</a>
+                </h3>
+                <p class="media-card__text">{{ condition.short_text }}</p>
+              </div>
+            </article>
+          {% endfor %}
+        </div>
+      </section>
+
+
+      <section class="fact-section fact-section--tinted" id="protection" aria-labelledby="protection-title">
+        <h2 class="section-title" id="protection-title">Protecting children's eyes</h2>
+        <ul class="signs-list">
+          <li>Have your child's eyes checked as advised by health workers, and whenever you notice a sign</li>
+          <li>Support eye screening at your child's school</li>
+          <li>Encourage children to spend time playing outdoors</li>
+          <li>Make sure there is good light for reading and writing</li>
+          <li>Teach children to wash their face and hands often, and not to share towels or face cloths</li>
+          <li>Keep sharp objects and dangerous chemicals out of children's reach</li>
+          <li>Feed children a balanced diet, including foods rich in vitamin A such as mango, papaya, carrots, eggs, dark green leaves and liver</li>
+        </ul>
+      </section>
+
+      <section class="fact-section" id="checking" aria-labelledby="checking-title">
+        <h2 class="section-title" id="checking-title">Checking a child's eyes</h2>
+        <p>A child's eyes should be checked at birth, before starting school, and whenever a concern is noticed. A screening takes only a few minutes, does not hurt, and the child does not need to prepare for it.</p>
+      </section>
+    </div>
+  </div>
+</div>
+{% endblock %}

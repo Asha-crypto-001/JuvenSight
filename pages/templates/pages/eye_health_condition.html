@@ -1,0 +1,134 @@
+{% extends "pages/base.html" %}
+{% load static %}
+
+{% block title %}{{ condition.title }} – Eye health – JuvenSight Initiative{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="site-container page-hero__inner">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol class="breadcrumb__list">
+        <li class="breadcrumb__item"><a href="{% url 'home' %}">Home</a></li>
+        <li class="breadcrumb__item"><a href="{% url 'eye_health' %}">Eye health</a></li>
+        <li class="breadcrumb__item" aria-current="page">{{ condition.title }}</li>
+      </ol>
+    </nav>
+    <p class="page-hero__eyebrow">{{ condition.category }}</p>
+    <h1 class="page-hero__title">{{ condition.title }}</h1>
+    <p class="page-hero__text">{{ condition.short_text }}</p>
+  </div>
+</section>
+
+<div class="fact-sheet">
+  <div class="site-container fact-sheet__layout">
+    <aside class="fact-sheet__sidebar" aria-label="Quick help">
+      <nav class="toc-card" aria-labelledby="condition-toc-title">
+        <h2 class="toc-card__title" id="condition-toc-title">On this page</h2>
+        <ul class="toc-card__list">
+          <li><a class="toc-card__link" href="#overview">Overview</a></li>
+          <li><a class="toc-card__link" href="#what-to-look-for">{% if condition.slug == "protecting-eyes" %}Everyday habits{% else %}Signs to look for{% endif %}</a></li>
+          <li><a class="toc-card__link" href="#illustrations">Images &amp; illustrations</a></li>
+          <li><a class="toc-card__link" href="#next-steps">What to do next</a></li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-callout">
+        <h2 class="sidebar-callout__title">Concerned about a child?</h2>
+        <p class="sidebar-callout__text">See urgent warning signs that need same-day attention from a health worker.</p>
+        <a class="button-action button-action--compact" href="{% url 'get_help' %}">Get help</a>
+      </div>
+    </aside>
+
+    <div class="fact-sheet__body">
+      <section class="condition-detail" id="overview" aria-labelledby="overview-title">
+        <div class="condition-detail__lead-media">
+          {% if condition.card_image %}
+            <img class="condition-detail__image" src="{% static condition.card_image %}" alt="{{ condition.title }}">
+          {% else %}
+            <div class="media-card__placeholder media-card__placeholder--large">
+              <span class="media-card__placeholder-label">Main image slot</span>
+              <span class="media-card__placeholder-note">{{ condition.card_image_label }}</span>
+            </div>
+          {% endif %}
+        </div>
+        <h2 class="section-title" id="overview-title">Overview</h2>
+        <p>{{ condition.summary }}</p>
+      </section>
+
+      <section class="condition-detail condition-detail--tinted" id="what-to-look-for" aria-labelledby="signs-detail-title">
+        <h2 class="section-title" id="signs-detail-title">
+          {% if condition.slug == "protecting-eyes" %}Everyday eye-protection habits{% else %}Signs to look for{% endif %}
+        </h2>
+        <ul class="signs-list">
+          {% for sign in condition.signs %}
+            <li>{{ sign }}</li>
+          {% endfor %}
+        </ul>
+      </section>
+
+      <section class="condition-detail" id="illustrations" aria-labelledby="illustrations-title">
+        <h2 class="section-title" id="illustrations-title">Images &amp; illustrations</h2>
+        <p class="fact-section__intro">Approved photographs and medical illustrations showing this topic will appear here.</p>
+        <div class="illustration-grid">
+          {% for item in condition.illustrations %}
+            <figure class="illustration-card">
+              {% if item.image %}
+                <img class="illustration-card__image" src="{% static item.image %}" alt="{{ item.label }}">
+              {% else %}
+                <div class="media-card__placeholder">
+                  <span class="media-card__placeholder-label">{{ item.label }}</span>
+                </div>
+              {% endif %}
+              <figcaption class="illustration-card__caption">{{ item.caption }}</figcaption>
+            </figure>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section class="condition-detail condition-detail--tinted" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 class="section-title" id="next-steps-title">What to do next</h2>
+        <p>{{ condition.what_to_do }}</p>
+        <div class="home-hero__actions">
+          <a class="button-action" href="{% url 'get_help' %}">See when to get help</a>
+          <a class="button-action button-action--secondary" href="{% url 'eye_health' %}#conditions">All eye health topics</a>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<section class="page-section page-section--tinted" aria-labelledby="related-topics-title">
+  <div class="site-container">
+    <div class="section-header section-header--split">
+      <div class="section-header__group">
+        <p class="section-header__eyebrow">Keep reading</p>
+        <h2 class="section-title" id="related-topics-title">More eye health topics</h2>
+      </div>
+      <a class="text-arrow-link section-header__link" href="{% url 'eye_health' %}">Back to Eye health</a>
+    </div>
+
+    <div class="media-card-grid">
+      {% for related in related_conditions %}
+        <article class="media-card">
+          <div class="media-card__media">
+            {% if related.card_image %}
+              <img class="media-card__image" src="{% static related.card_image %}" alt="">
+            {% else %}
+              <div class="media-card__placeholder" aria-hidden="true">
+                <span class="media-card__placeholder-label">{{ related.card_image_label }}</span>
+              </div>
+            {% endif %}
+          </div>
+          <div class="media-card__body">
+            <p class="media-card__meta">{{ related.category }}</p>
+            <h3 class="media-card__title">
+              <a class="media-card__link" href="{% url 'eye_health_condition' related.slug %}">{{ related.title }}</a>
+            </h3>
+            <p class="media-card__text">{{ related.short_text }}</p>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,46 @@
+{# Base layout template shared by every public page. Child templates fill in the title and content blocks. #}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}JuvenSight Initiative{% endblock %}</title>
+  <meta name="description" content="{% block description %}JuvenSight Initiative is a non-governmental charity organisation aimed at improving the eye health and visual wellbeing of children.{% endblock %}">
+  <meta name="theme-color" content="#0B2E1E">
+
+  {# Social sharing metadata #}
+  <meta property="og:site_name" content="JuvenSight Initiative">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{% block og_title %}JuvenSight Initiative – Protecting children's sight{% endblock %}">
+  <meta property="og:description" content="{% block og_description %}Promoting pediatric eye health through community awareness, early detection, screening, referral and treatment support.{% endblock %}">
+  <meta property="og:image" content="{% static 'images/logo-juvensight.png' %}">
+
+  <link rel="icon" type="image/svg+xml" href="{% static 'images/logo-juvensight-icon.svg' %}">
+  <link rel="alternate icon" type="image/png" href="{% static 'images/logo-juvensight.png' %}">
+  <link rel="stylesheet" href="{% static 'css/main.css' %}">
+
+  {# Marks the document when JavaScript is active so progressive enhancements apply cleanly. #}
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="{% static 'js/header.js' %}" defer></script>
+  <script src="{% static 'js/menu.js' %}" defer></script>
+  <script src="{% static 'js/search.js' %}" defer></script>
+  <script src="{% static 'js/donation.js' %}" defer></script>
+</head>
+<body>
+  {# Accessibility shortcut that lets keyboard users jump past the header straight to page content. #}
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  {# Shared site header, navigation bar, donation modal, and search dialog. #}
+  {% include "layout/site_header.html" %}
+
+  {# Unique content for whichever page the visitor opened. #}
+  <main id="main-content" class="site-main">
+    {% block content %}{% endblock %}
+  </main>
+
+  {# Shared call-to-action band and site footer shown on every page. #}
+  {% include "layout/site_prefooter.html" %}
+  {% include "layout/site_footer.html" %}
+</body>
+</html>

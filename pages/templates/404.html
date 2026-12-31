@@ -1,0 +1,13 @@
+{% extends "pages/base.html" %}
+
+{% block title %}Page not found – JuvenSight Initiative{% endblock %}
+
+{% block content %}
+<section class="page-section">
+  <div class="site-container page-section__content vertical-stack">
+    <h1 class="page-title">We couldn't find that page</h1>
+    <p>The address may be mistyped, or the page may have moved. You can start again from the home page, or go straight to help for a child's eyes.</p>
+    <p><a href="{% url 'home' %}">Go to the home page</a> or <a href="{% url 'get_help' %}">get help</a>.</p>
+  </div>
+</section>
+{% endblock %}

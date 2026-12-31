@@ -1,0 +1,113 @@
+{% load static %}
+{% url 'about' as about_url %}
+{% url 'eye_health' as eye_health_url %}
+{% url 'our_work' as our_work_url %}
+{% url 'news' as news_url %}
+{% url 'newsletters' as newsletters_url %}
+{% url 'get_help' as get_help_url %}
+{% url 'get_involved' as get_involved_url %}
+{% url 'contact' as contact_url %}
+
+<nav class="site-navigation" aria-label="Main">
+  <a class="site-navigation__compact-brand" href="{% url 'home' %}" aria-label="JuvenSight Initiative home">
+    <img class="site-navigation__compact-logo" src="{% static 'images/logo-juvensight-vertical.svg' %}" width="326" height="283" alt="">
+    <span class="site-navigation__compact-name" aria-hidden="true">JuvenSight</span>
+  </a>
+
+  <ul class="site-navigation__menu" id="site-navigation-menu">
+    <li class="site-navigation__item" data-nav-item>
+      <span class="site-navigation__label">About JuvenSight</span>
+      <button class="site-navigation__link site-navigation__summary" type="button" id="site-navigation-about-label" aria-expanded="false" aria-controls="site-navigation-about-panel" data-nav-toggle>About JuvenSight</button>
+
+      <div class="site-navigation__mega-menu" id="site-navigation-about-panel" role="group" aria-labelledby="site-navigation-about-label">
+        <div class="site-navigation__mega-inner">
+          <div class="site-navigation__mega-links">
+            <a class="site-navigation__mega-link" href="{{ about_url }}" {% if request.path == about_url %}aria-current="page"{% endif %}>
+              <span class="site-navigation__mega-title">About</span>
+            </a>
+            <a class="site-navigation__mega-link" href="{{ our_work_url }}" {% if request.path == our_work_url %}aria-current="page"{% endif %}>
+              <span class="site-navigation__mega-title">Our work</span>
+            </a>
+            <a class="site-navigation__mega-link" href="{{ contact_url }}" {% if request.path == contact_url %}aria-current="page"{% endif %}>
+              <span class="site-navigation__mega-title">Contact</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </li>
+
+    <li class="site-navigation__item" data-nav-item>
+      <span class="site-navigation__label">Eye health</span>
+      <button class="site-navigation__link site-navigation__summary" type="button" id="site-navigation-health-label" aria-expanded="false" aria-controls="site-navigation-health-panel" data-nav-toggle>Eye health</button>
+
+      <div class="site-navigation__mega-menu" id="site-navigation-health-panel" role="group" aria-labelledby="site-navigation-health-label">
+        <div class="site-navigation__mega-inner">
+          <div class="site-navigation__mega-links">
+            <a class="site-navigation__mega-link" href="{{ eye_health_url }}" {% if request.path == eye_health_url %}aria-current="page"{% endif %}>
+              <span class="site-navigation__mega-title">Eye health guide</span>
+            </a>
+            <a class="site-navigation__mega-link" href="{{ eye_health_url }}#eye-parts">
+              <span class="site-navigation__mega-title">Parts of the eye</span>
+            </a>
+            <a class="site-navigation__mega-link" href="{{ eye_health_url }}#protection">
+              <span class="site-navigation__mega-title">Protecting eyesight</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </li>
+
+    <li class="site-navigation__item" data-nav-item>
+      <span class="site-navigation__label">News and updates</span>
+      <button class="site-navigation__link site-navigation__summary" type="button" id="site-navigation-news-label" aria-expanded="false" aria-controls="site-navigation-news-panel" data-nav-toggle>News and updates</button>
+
+      <div class="site-navigation__mega-menu" id="site-navigation-news-panel" role="group" aria-labelledby="site-navigation-news-label">
+        <div class="site-navigation__mega-inner">
+          <div class="site-navigation__mega-links">
+            <a class="site-navigation__mega-link" href="{{ news_url }}" {% if request.path == news_url %}aria-current="page"{% endif %}>
+              <span class="site-navigation__mega-title">News</span>
+            </a>
+            <a class="site-navigation__mega-link" href="{{ newsletters_url }}" {% if request.path == newsletters_url %}aria-current="page"{% endif %}>
+              <span class="site-navigation__mega-title">Newsletters</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </li>
+
+    <li class="site-navigation__item">
+      <a class="site-navigation__link" href="{{ get_involved_url }}" {% if request.path == get_involved_url %}aria-current="page"{% endif %}>Get involved</a>
+    </li>
+
+    <li class="site-navigation__item site-navigation__item--priority">
+      <a class="site-navigation__link site-navigation__link--priority" href="{{ get_help_url }}" {% if request.path == get_help_url %}aria-current="page"{% endif %}>Get help</a>
+    </li>
+
+    {# Mobile-only Donate button inside the collapsible menu (hidden on wider screens where the utility bar shows Donate) #}
+    <li class="site-navigation__item site-navigation__item--donate">
+      <a class="button-action site-navigation__donate" href="{{ get_involved_url }}" aria-haspopup="dialog" aria-controls="site-donation-dialog" data-donation-open>
+        <svg class="site-navigation__donate-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"></path>
+        </svg>
+        <span>Donate</span>
+      </a>
+    </li>
+  </ul>
+
+  <div class="site-navigation__actions">
+    <button class="site-search__toggle site-navigation__search-toggle" type="button" aria-label="Open site search" aria-expanded="false" aria-haspopup="dialog" aria-controls="site-search-dialog" data-search-nav-open>
+      <svg class="site-search__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <circle cx="10.5" cy="10.5" r="6.5"></circle>
+        <path d="m15.5 15.5 5 5"></path>
+      </svg>
+      <svg class="site-search__close-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="m6 6 12 12M18 6 6 18"></path>
+      </svg>
+    </button>
+
+    <button class="site-navigation__toggle" type="button" aria-expanded="false" aria-controls="site-navigation-menu">
+      <span class="site-navigation__toggle-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span data-menu-label>Menu</span>
+    </button>
+  </div>
+</nav>
